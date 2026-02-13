@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2024 자산 / 복리후생 / 업무지원 부문 결산</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2c5282;
+            --primary-lighter: #3b6fa0;
+            --accent: #2563eb;
+            --accent-light: #60a5fa;
+            --bg: #f0f4f8;
+            --card: #ffffff;
+            --text: #1a202c;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --up: #dc2626;
+            --up-bg: #fef2f2;
+            --down: #2563eb;
+            --down-bg: #eff6ff;
+            --green: #16a34a;
+            --green-bg: #f0fdf4;
+            --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ===== SIDEBAR NAV ===== */
+        .sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 260px;
+            height: 100vh;
+            background: var(--primary);
+            color: #fff;
+            padding: 24px 0;
+            overflow-y: auto;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-logo {
+            padding: 0 24px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 16px;
+        }
+
+        .sidebar-logo h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-logo span {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .nav-group {
+            padding: 8px 0;
+        }
+
+        .nav-group-title {
+            padding: 8px 24px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .nav-link {
+            display: block;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+        }
+
+        .nav-link.active {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border-left-color: var(--accent-light);
+        }
+
+        /* Mobile menu toggle */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 16px; left: 16px;
+            z-index: 200;
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: var(--primary);
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 99;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main {
+            margin-left: 260px;
+            padding: 32px 40px 60px;
+            max-width: 1200px;
+        }
+
+        /* ===== HEADER ===== */
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        /* ===== SUMMARY CARDS ===== */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .summary-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card.asset { border-top-color: #8b5cf6; }
+        .summary-card.support { border-top-color: #f59e0b; }
+        .summary-card.benefit { border-top-color: #10b981; }
+
+        .summary-card .icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .summary-card.asset .icon { background: #f3e8ff; }
+        .summary-card.support .icon { background: #fef3c7; }
+        .summary-card.benefit .icon { background: #d1fae5; }
+
+        .summary-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .summary-amount {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 6px;
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+        }
+
+        .change {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .change.up { color: var(--up); background: var(--up-bg); }
+        .change.down { color: var(--down); background: var(--down-bg); }
+
+        .summary-note {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        /* ===== SECTION ===== */
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 6px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: #fff;
+        }
+
+        .section-title .badge.purple { background: #8b5cf6; }
+        .section-title .badge.amber { background: #f59e0b; }
+        .section-title .badge.emerald { background: #10b981; }
+
+        /* ===== DETAIL CARDS ===== */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .detail-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .detail-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .detail-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .detail-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .detail-cost {
+            text-align: right;
+        }
+
+        .detail-cost .amount {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+        }
+
+        .detail-cost .ratio {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .detail-body ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .detail-body li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.6;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .detail-body li:last-child { border-bottom: none; }
+
+        .detail-body li::before {
+            content: '';
+            flex-shrink: 0;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--accent-light);
+            margin-top: 8px;
+        }
+
+        .detail-plan {
+            margin-top: 14px;
+            padding: 12px 16px;
+            background: #f0f9ff;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .detail-plan::before {
+            content: '25년 계획';
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent-light);
+            margin-bottom: 2px;
+        }
+
+        /* ===== BAR CHART ===== */
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .bar-label {
+            width: 80px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .bar-track {
+            flex: 1;
+            height: 24px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            padding-left: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            transition: width 1s ease;
+        }
+
+        .bar-fill.purple { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+        .bar-fill.blue { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+        .bar-fill.amber { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .bar-fill.emerald { background: linear-gradient(90deg, #10b981, #34d399); }
+        .bar-fill.rose { background: linear-gradient(90deg, #e11d48, #fb7185); }
+        .bar-fill.sky { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .summary-grid { grid-template-columns: 1fr; }
+            .detail-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .menu-toggle { display: flex; }
+            .menu-overlay.open { display: block; }
+            .main {
+                margin-left: 0;
+                padding: 24px 16px 60px;
+            }
+            .page-header h1 {
+                font-size: 22px;
+                padding-top: 48px;
+            }
+            .summary-amount { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Mobile menu toggle -->
+<button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+<div class="menu-overlay" id="menuOverlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+        <h2>NHN</h2>
+        <span>2024년도 결산 보고서</span>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-group-title">Overview</div>
+        <a href="#summary" class="nav-link active">요약</a>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-group-title">자산</div>
+        <a href="#sw" class="nav-link">SW자산</a>
+        <a href="#oa" class="nav-link">OA자산</a>
+        <a href="#consumables" class="nav-link">소모품</a>
+        <a href="#vehicle" class="nav-link">법인차량</a>
+        <a href="#electronics" class="nav-link">전자제품</a>
+        <a href="#telecom" class="nav-link">통신</a>
+        <a href="#testphone" class="nav-link">테스트폰</a>
+        <a href="#printer" class="nav-link">복합기</a>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-group-title">업무지원</div>
+        <a href="#support-center" class="nav-link">업무지원센터</a>
+        <a href="#delivery" class="nav-link">배송</a>
+        <a href="#subscription" class="nav-link">구독/제본</a>
+        <a href="#translation" class="nav-link">통번역</a>
+        <a href="#namecard" class="nav-link">명함</a>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-group-title">복리후생</div>
+        <a href="#meal" class="nav-link">중·석식</a>
+        <a href="#breakfast" class="nav-link">조식</a>
+        <a href="#taxi" class="nav-link">업무용 콜택시</a>
+        <a href="#beverage" class="nav-link">생수/음료/커피원두</a>
+        <a href="#driver" class="nav-link">대리운전</a>
+        <a href="#cafe" class="nav-link">카페 회사부담금</a>
+        <a href="#rental" class="nav-link">렌탈료</a>
+        <a href="#bicycle" class="nav-link">자전거 정비소</a>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="main">
+    <div class="page-header">
+        <h1>2024 자산 / 복리후생 / 업무지원 부문 결산</h1>
+        <p>NHN 총무 부문 연간 운영 현황 리포트</p>
+    </div>
+
+    <!-- ===== SUMMARY ===== -->
+    <div id="summary" class="summary-grid">
+        <div class="summary-card asset">
+            <div class="icon">📦</div>
+            <div class="summary-label">자산</div>
+            <div class="summary-amount">39억 9,356만원</div>
+            <span class="change down">▼ 1억 1,395만원</span>
+            <div class="summary-note">OA 재고 우선 지급 비용 절감, With Asset 교체주기 도래, MS·Adobe 기업계약 체결</div>
+        </div>
+        <div class="summary-card support">
+            <div class="icon">🛠️</div>
+            <div class="summary-label">업무지원</div>
+            <div class="summary-amount">5억 8,272만원</div>
+            <span class="change up">▲ 1,308만원</span>
+            <div class="summary-note">업무지원센터 입찰에 따른 용역비 인상, CI 리뉴얼에 따른 명함 제작량 감소</div>
+        </div>
+        <div class="summary-card benefit">
+            <div class="icon">💚</div>
+            <div class="summary-label">복리후생</div>
+            <div class="summary-amount">96억 5,142만원</div>
+            <span class="change up">▲ 14억 3,395만원</span>
+            <div class="summary-note">조식 이용인원 30% 증가, 대출이자 지원 비용 증가, 종합검진 실시</div>
+        </div>
+    </div>
+
+    <!-- ===== 자산 SECTION ===== -->
+    <div class="section" id="asset-section">
+        <h2 class="section-title">
+            자산
+            <span class="badge purple">39억 9,356만원</span>
+        </h2>
+
+        <div class="detail-grid">
+            <!-- SW자산 -->
+            <div class="detail-card" id="sw">
+                <div class="detail-header">
+                    <div class="detail-title">SW자산</div>
+                    <div class="detail-cost">
+                        <div class="amount">24억 3,772만원</div>
+                        <div class="ratio">비중 61.0% · <span class="change up" style="padding:2px 6px">▲ 2억 6,900만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>MS EA, Adobe ETLA 신규 계약 체결 (3월, 11월)</li>
+                        <li>MS: 계약 제품 변경(M365)으로 단가 인상, 전년 대비 ▲4,146만원</li>
+                        <li>Adobe: 계약 단가 인상, 전년 대비 ▲3,271만원</li>
+                        <li>Unity 정책에 따른 제품 변경(Enterprise)으로 전년 대비 ▲3억 1,243만원</li>
+                        <li>보유수량: 4,632 copy · 가장 많은 SW: Adobe, IntelliJ, 한글, Unity</li>
+                    </ul>
+                    <div style="margin-top:16px">
+                        <div class="bar-row"><div class="bar-label">MS</div><div class="bar-track"><div class="bar-fill blue" style="width:35%">6.8억</div></div></div>
+                        <div class="bar-row"><div class="bar-label">Unity</div><div class="bar-track"><div class="bar-fill purple" style="width:46%">8.9억</div></div></div>
+                        <div class="bar-row"><div class="bar-label">Adobe</div><div class="bar-track"><div class="bar-fill rose" style="width:15%">3.0억</div></div></div>
+                        <div class="bar-row"><div class="bar-label">JetBrains</div><div class="bar-track"><div class="bar-fill amber" style="width:9%">1.8억</div></div></div>
+                    </div>
+                </div>
+                <div class="detail-plan">M365 운영 기준 마련</div>
+            </div>
+
+            <!-- OA자산 -->
+            <div class="detail-card" id="oa">
+                <div class="detail-header">
+                    <div class="detail-title">OA자산</div>
+                    <div class="detail-cost">
+                        <div class="amount">10억 7,575만원</div>
+                        <div class="ratio">비중 26.9% · <span class="change down" style="padding:2px 6px">▼ 2억 7,893만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>24년도 1,617대 신청 중 65%(1,050대) 재고 우선 지급으로 비용 감소</li>
+                        <li>1·2월, 7월 신규 입사자용 자산 사전 구매 (34대 / 1억 1,197만원)</li>
+                        <li>10월 게임 공채 자산 구매 (22대 / 3,722만원)</li>
+                        <li>보유수량: 8,855대 · 가용재고 543대, 노후재고 1,180대</li>
+                        <li>2PC 이상 사용자: 407명(22%) — 개발·테스트 목적</li>
+                    </ul>
+                </div>
+                <div class="detail-plan">25년도 표준 품목 도입</div>
+            </div>
+
+            <!-- 소모품 -->
+            <div class="detail-card" id="consumables">
+                <div class="detail-header">
+                    <div class="detail-title">소모품</div>
+                    <div class="detail-cost">
+                        <div class="amount">1억 6,325만원</div>
+                        <div class="ratio">비중 4.1% · <span class="change down" style="padding:2px 6px">▼ 2,393만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>With Asset, 전산 소모품, 가전 소모품, 사무용품 비용</li>
+                        <li>With Asset 교체주기(3년) 도래로 4분기 구매 비용 증가</li>
+                        <li>교체대상자 679명 중 260명(약 38%) 교체 (6,275만원)</li>
+                    </ul>
+                </div>
+                <div class="detail-plan">With Asset 품목 추가 검토</div>
+            </div>
+
+            <!-- 법인차량 -->
+            <div class="detail-card" id="vehicle">
+                <div class="detail-header">
+                    <div class="detail-title">법인차량</div>
+                    <div class="detail-cost">
+                        <div class="amount">1억 2,084만원</div>
+                        <div class="ratio">비중 3.0% · <span class="change down" style="padding:2px 6px">▼ 383만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>법인차량 총 12대 운영: NHN 9대 / NP 2대 / ND 1대</li>
+                        <li>3·8·9월 의전용 법인차량 3대 반납 완료</li>
+                        <li>8월 클라우드 법인차량 조기 반납 위약금 (552만원)</li>
+                        <li>8월 의전용 법인차량 환경개선: 시트 교체, 원격시동 라이선스 (581만원)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 전자제품 -->
+            <div class="detail-card" id="electronics">
+                <div class="detail-header">
+                    <div class="detail-title">전자제품</div>
+                    <div class="detail-cost">
+                        <div class="amount">4,749만원</div>
+                        <div class="ratio">비중 1.2% · <span class="change down" style="padding:2px 6px">▼ 4,789만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>5월 NHN 유튜브 콘텐츠 제작용 촬영장비 구매 (1,520만원)</li>
+                        <li>7월 광주 AI-DC 산업용 제습기, 냉장평대 구매 (785만원)</li>
+                        <li>8월 뉴미디어팀 촬영장비 추가 구매 (627만원)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 통신 -->
+            <div class="detail-card" id="telecom">
+                <div class="detail-header">
+                    <div class="detail-title">통신</div>
+                    <div class="detail-cost">
+                        <div class="amount">6,493만원</div>
+                        <div class="ratio">비중 1.6% · <span class="change down" style="padding:2px 6px">▼ 989만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>유선 23회선: 뮤지엄 IPT, 인터넷, Fax / 휴양시설 / 외부 오피스</li>
+                        <li>무선 67회선: 테스트폰 통신사 개통 (NE 36 / NP 13 / EP 11 / CL 7)</li>
+                        <li>전년 대비 무선통신 이용 23회선 감소(해지)</li>
+                    </ul>
+                </div>
+                <div class="detail-plan">플레이뮤지엄 IPT 서버장비 교체 검토</div>
+            </div>
+
+            <!-- 테스트폰 -->
+            <div class="detail-card" id="testphone">
+                <div class="detail-header">
+                    <div class="detail-title">테스트폰</div>
+                    <div class="detail-cost">
+                        <div class="amount">3,496만원</div>
+                        <div class="ratio">비중 0.9% · <span class="change down" style="padding:2px 6px">▼ 2,403만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>신규 게임 및 서비스 앱 테스트용 모바일 단말기 구매</li>
+                        <li>5월 엔터프라이즈 QA팀 7대 구매 (최신 기종 호환성 테스트)</li>
+                        <li>8월 이사회용 태블릿PC 6대 교체, Dooray 국방부 제출용 2대 구매</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 복합기 -->
+            <div class="detail-card" id="printer">
+                <div class="detail-header">
+                    <div class="detail-title">복합기</div>
+                    <div class="detail-cost">
+                        <div class="amount">4,862만원</div>
+                        <div class="ratio">비중 1.2% · <span class="change up" style="padding:2px 6px">▲ 555만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>복합기 총 18대 이용 중 (뮤지엄 공용 9대 등)</li>
+                        <li>6월 작가사무실(용산) 복합기 철수 완료</li>
+                        <li>11월 김해 보안관제센터 복합기 조기 반납 (위약금 155만원)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 업무지원 SECTION ===== -->
+    <div class="section" id="support-section">
+        <h2 class="section-title">
+            업무지원
+            <span class="badge amber">5억 8,272만원</span>
+        </h2>
+
+        <div class="detail-grid">
+            <!-- 업무지원센터 -->
+            <div class="detail-card" id="support-center">
+                <div class="detail-header">
+                    <div class="detail-title">업무지원센터</div>
+                    <div class="detail-cost">
+                        <div class="amount">4억 4,669만원</div>
+                        <div class="ratio">비중 76.7% · <span class="change up" style="padding:2px 6px">▲ 3,582만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>NHN 포함 쉐어드 7개사 비용</li>
+                        <li>전년도 하반기 공개 입찰 실시 (총 계약금액 5억 7,240만원 / 12.1% 인상)</li>
+                    </ul>
+                </div>
+                <div class="detail-plan">업무지원센터 이용 안내 공지, 업무 프로세스 재정비</div>
+            </div>
+
+            <!-- 배송 -->
+            <div class="detail-card" id="delivery">
+                <div class="detail-header">
+                    <div class="detail-title">배송 (퀵, 해외발송, 등기)</div>
+                    <div class="detail-cost">
+                        <div class="amount">6,032만원</div>
+                        <div class="ratio">비중 10.4% · <span class="change down" style="padding:2px 6px">▼ 1,226만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>전년 대비 16% 비용 감소: 해외배송 ▼490만 / 등기 ▼460만 / 퀵 ▼220만</li>
+                        <li>5·11월 Cloud 서버 자산 JAPAN 이관으로 해외배송료 일시 증가</li>
+                    </ul>
+                </div>
+                <div class="detail-plan">업무용 해외발송 기준 재검토</div>
+            </div>
+
+            <!-- 구독/제본 -->
+            <div class="detail-card" id="subscription">
+                <div class="detail-header">
+                    <div class="detail-title">구독 / 제본</div>
+                    <div class="detail-cost">
+                        <div class="amount">3,701만원</div>
+                        <div class="ratio">비중 6.4% · <span class="change up" style="padding:2px 6px">▲ 61만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>월간아웃도어, 홍보팀 신문(26종), 정기간행물(3종) 구독료 및 제본 제작</li>
+                        <li>전년 대비 61만원 증가 (제본 제작 증가, 신문구독료 인상)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 통번역 -->
+            <div class="detail-card" id="translation">
+                <div class="detail-header">
+                    <div class="detail-title">통번역</div>
+                    <div class="detail-cost">
+                        <div class="amount">2,818만원</div>
+                        <div class="ratio">비중 4.8% · <span class="change down" style="padding:2px 6px">▼ 355만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>5월 일본 법인 임원진 방문 관련 워크샵 통역, 발표자료 번역 (일어)</li>
+                        <li>8월 지속가능경영보고서 영문본 발간 관련 검수 (영문)</li>
+                        <li>이용 언어 비중: 일본어 76%, 영어 46%</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 명함 -->
+            <div class="detail-card" id="namecard">
+                <div class="detail-header">
+                    <div class="detail-title">명함</div>
+                    <div class="detail-cost">
+                        <div class="amount">1,052만원</div>
+                        <div class="ratio">비중 1.8% · <span class="change down" style="padding:2px 6px">▼ 754만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>8월 계약업체 변경 (사양 변경 및 수량 조정에 따른 단가 인하)</li>
+                        <li>7월 CI 리뉴얼에 따른 명함 디자인 변경 — 긴급 건만 제작</li>
+                        <li>8월 명함 디자인 변경 / 전사 명함 별도 제작 및 배포</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 복리후생 SECTION ===== -->
+    <div class="section" id="benefit-section">
+        <h2 class="section-title">
+            복리후생
+            <span class="badge emerald">96억 5,142만원</span>
+        </h2>
+
+        <div class="detail-grid">
+            <!-- 중·석식 -->
+            <div class="detail-card full-width" id="meal">
+                <div class="detail-header">
+                    <div class="detail-title">중·석식 지원</div>
+                    <div class="detail-cost">
+                        <div class="amount">32억 2,835만원</div>
+                        <div class="ratio">비중 33.4% · <span class="change down" style="padding:2px 6px">▼ 3,794만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>식당 운영사 변경 (24년 7월): 삼성웰스토리 → 풀무원푸드앤컬처</li>
+                        <li>전년 대비 식대 소폭 감소 (1.2%)</li>
+                        <li>사내식당 23.3억(72%) / 외부 8.97억(28%)</li>
+                    </ul>
+                    <div style="margin-top:16px">
+                        <div class="bar-row"><div class="bar-label">사내식당</div><div class="bar-track"><div class="bar-fill emerald" style="width:72%">72% · 23.3억</div></div></div>
+                        <div class="bar-row"><div class="bar-label">외부</div><div class="bar-track"><div class="bar-fill sky" style="width:28%">28%</div></div></div>
+                    </div>
+                </div>
+                <div class="detail-plan">테이크아웃 메뉴 개선, 특식 리뉴얼, 고객소통채널 운영 검토</div>
+            </div>
+
+            <!-- 조식 -->
+            <div class="detail-card" id="breakfast">
+                <div class="detail-header">
+                    <div class="detail-title">조식</div>
+                    <div class="detail-cost">
+                        <div class="amount">8억 5,767만원</div>
+                        <div class="ratio">비중 8.9% · <span class="change up" style="padding:2px 6px">▲ 2억 954만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>전년 대비 비용 약 32% 증가 (이용인원 30% 증가)</li>
+                        <li>인당 1일 평균 비용: 약 3,470원 (부가세 별도)</li>
+                        <li>계약업체 변경 및 제품 단가 2% 인상</li>
+                    </ul>
+                </div>
+                <div class="detail-plan">계약 체결 및 조식 품목 개선</div>
+            </div>
+
+            <!-- 콜택시 -->
+            <div class="detail-card" id="taxi">
+                <div class="detail-header">
+                    <div class="detail-title">업무용 콜택시</div>
+                    <div class="detail-cost">
+                        <div class="amount">4억 1,411만원</div>
+                        <div class="ratio">비중 4.3% · <span class="change down" style="padding:2px 6px">▼ 2,070만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>전년 대비 5% 감소 (분기별 권한 갱신 진행)</li>
+                        <li>임원 콜택시 이용 비중: 12%</li>
+                        <li>법인별: Cloud 39%, PAYCO 32%, NHN 20%</li>
+                    </ul>
+                    <div style="margin-top:16px">
+                        <div class="bar-row"><div class="bar-label">Cloud</div><div class="bar-track"><div class="bar-fill blue" style="width:39%">39%</div></div></div>
+                        <div class="bar-row"><div class="bar-label">PAYCO</div><div class="bar-track"><div class="bar-fill rose" style="width:32%">32%</div></div></div>
+                        <div class="bar-row"><div class="bar-label">NHN</div><div class="bar-track"><div class="bar-fill amber" style="width:20%">20%</div></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 생수/음료/커피원두 -->
+            <div class="detail-card" id="beverage">
+                <div class="detail-header">
+                    <div class="detail-title">생수 / 음료 / 커피원두</div>
+                    <div class="detail-cost">
+                        <div class="amount">1억 6,996만원</div>
+                        <div class="ratio">비중 1.8% · <span class="change up" style="padding:2px 6px">▲ 987만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>전년 대비 6% 증가 (단가 인상: 생수 ▲29%, 임원음료 ▲16%, 커피원두 ▲1%)</li>
+                        <li>7월 계절 영향으로 음료 이용률 증가 (월평균 대비 ▲51%)</li>
+                        <li>쉐어드 법인 평균 인원 약 14% 증가 (1,620명 → 1,849명)</li>
+                    </ul>
+                </div>
+                <div class="detail-plan">하이브존/허브 자판기 음료 변경</div>
+            </div>
+
+            <!-- 대리운전 -->
+            <div class="detail-card" id="driver">
+                <div class="detail-header">
+                    <div class="detail-title">업무용 대리운전</div>
+                    <div class="detail-cost">
+                        <div class="amount">7,978만원</div>
+                        <div class="ratio">비중 0.8% · <span class="change down" style="padding:2px 6px">▼ 1,398만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>전년 대비 15% 감소 (분기별 권한 갱신 진행)</li>
+                        <li>임원 대리운전 비중: 46%</li>
+                        <li>법인별: Cloud 57%, NHN 32%, PAYCO 8%</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 카페 -->
+            <div class="detail-card" id="cafe">
+                <div class="detail-header">
+                    <div class="detail-title">카페 회사부담금</div>
+                    <div class="detail-cost">
+                        <div class="amount">7,468만원</div>
+                        <div class="ratio">비중 0.8% · <span class="change down" style="padding:2px 6px">▼ 546만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>전년 대비 카페 회사부담금 7% 감소 (근무인원수 감소)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 렌탈료 -->
+            <div class="detail-card" id="rental">
+                <div class="detail-header">
+                    <div class="detail-title">렌탈료 (커피머신/정수기/공기청정기)</div>
+                    <div class="detail-cost">
+                        <div class="amount">4,470만원</div>
+                        <div class="ratio">비중 0.5% · <span class="change down" style="padding:2px 6px">▼ 801만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>전년 대비 15% 감소</li>
+                        <li>4월 (구로/허브/평촌) 원두 변경</li>
+                        <li>5월 (광주/김해) 과재고 발생에 따른 고정 납품수량 축소</li>
+                        <li>8월 사내식당 정수기 렌탈 (월납분)</li>
+                    </ul>
+                </div>
+                <div class="detail-plan">허브/평촌 커피머신 렌탈 계약 준비 (5월 계약 종료 예정)</div>
+            </div>
+
+            <!-- 자전거 정비소 -->
+            <div class="detail-card" id="bicycle">
+                <div class="detail-header">
+                    <div class="detail-title">자전거 정비소 운영</div>
+                    <div class="detail-cost">
+                        <div class="amount">3,604만원</div>
+                        <div class="ratio">비중 0.4% · <span class="change up" style="padding:2px 6px">▲ 76만원</span></div>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <ul>
+                        <li>전년 대비 2% 증가</li>
+                        <li>7월 계약 체결 (단가 동결), 토스트캠 분사로 비용 감소</li>
+                        <li>9월 자전거정비서비스 부품사용내역 발생 (15만원)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Sidebar toggle for mobile
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+        document.getElementById('menuOverlay').classList.toggle('open');
+    }
+
+    // Active nav tracking
+    const navLinks = document.querySelectorAll('.nav-link');
+    const allSections = document.querySelectorAll('[id]');
+
+    const observerOptions = { rootMargin: '-20% 0px -70% 0px' };
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                });
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.detail-card[id], #summary').forEach(el => sectionObserver.observe(el));
+
+    // Close sidebar on mobile after nav click
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+                toggleSidebar();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
